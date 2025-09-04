@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Copilot Prompt Techniques</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="glow-circle circle-1"></div>
+        <div class="glow-circle circle-2"></div>
+        <div class="glow-circle circle-3"></div>
+        <div class="glow-circle circle-4"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="glow-text">GitHub Copilot Prompt Techniques</h1>
+            <p class="subtitle">Demonstrating how prompt refinement improves AI code generation</p>
+        </header>
+        
+        <div class="cards-container">
+            <!-- Text Formatter Card -->
+            <div class="card glass-card">
+                <h2><span class="icon">📝</span> Text Formatter</h2>
+                
+                <div class="prompt-section ambiguous">
+                    <strong>Ambiguous Prompt:</strong> "Format text"
+                </div>
+                
+                <div class="explanation">
+                    The initial prompt is too vague. Copilot might generate a basic function but without specific formatting rules.
+                </div>
+                
+                <div class="prompt-section refined">
+                    <strong>Refined Prompt:</strong> "Create a function to format text by converting to lowercase, trimming whitespace, and capitalizing the first letter of each word"
+                </div>
+                
+                <div class="code-block">
+                    function formatText(inputText) {<br>
+                    &nbsp;&nbsp;if (!inputText) return '';<br>
+                    &nbsp;&nbsp;return inputText<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;.toLowerCase()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;.trim()<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;.split(' ')<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;.map(word => word.charAt(0).toUpperCase() + word.slice(1))<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;.join(' ');<br>
+                    }
+                </div>
+                
+                <div class="input-section">
+                    <h3>Test It Yourself:</h3>
+                    <div class="input-group">
+                        <input type="text" id="text-input" placeholder="Enter text to format" value="  heLLo woRLd  ">
+                        <button onclick="testTextFormat()">Run Test</button>
+                    </div>
+                    <div class="test-results">
+                        <p>Output: <span id="text-output"></span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Number Validator Card -->
+            <div class="card glass-card">
+                <h2><span class="icon">🔢</span> Number Validator</h2>
+                
+                <div class="prompt-section ambiguous">
+                    <strong>Ambiguous Prompt:</strong> "Check if number is valid"
+                </div>
+                
+                <div class="explanation">
+                    This prompt doesn't specify what makes a number "valid". Copilot needs more context to generate a useful function.
+                </div>
+                
+                <div class="prompt-section refined">
+                    <strong>Refined Prompt:</strong> "Create a function to validate if a number is positive, finite, not NaN, and within a specified range (min and max inclusive)"
+                </div>
+                
+                <div class="code-block">
+                    function isValidNumber(number, min = -Infinity, max = Infinity) {<br>
+                    &nbsp;&nbsp;return typeof number === 'number' &&<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;!isNaN(number) &&<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;isFinite(number) &&<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;number >= min &&<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;number <= max;<br>
+                    }
+                </div>
+                
+                <div class="input-section">
+                    <h3>Test It Yourself:</h3>
+                    <div class="input-group">
+                        <input type="number" id="number-input" placeholder="Enter a number" value="42">
+                        <input type="number" id="min-input" placeholder="Min value" value="10">
+                        <input type="number" id="max-input" placeholder="Max value" value="50">
+                        <button onclick="testNumberValidation()">Run Test</button>
+                    </div>
+                    <div class="test-results">
+                        <p>Output: <span id="number-output"></span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Array Filter Card -->
+            <div class="card glass-card">
+                <h2><span class="icon">🗃️</span> Array Filter</h2>
+                
+                <div class="prompt-section ambiguous">
+                    <strong>Ambiguous Prompt:</strong> "Filter array"
+                </div>
+                
+                <div class="explanation">
+                    This prompt is too generic. Copilot doesn't know what filtering criteria to use without more details.
+                </div>
+                
+                <div class="prompt-section refined">
+                    <strong>Refined Prompt:</strong> "Create a function to filter an array of objects based on multiple criteria (key-value pairs) and return only objects that match all criteria"
+                </div>
+                
+                <div class="code-block">
+                    function filterArray(array, criteria) {<br>
+                    &nbsp;&nbsp;return array.filter(item => {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;return Object.keys(criteria).every(key => {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return item[key] === criteria[key];<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;});<br>
+                    &nbsp;&nbsp;});<br>
+                    }
+                </div>
+                
+                <div class="input-section">
+                    <h3>Test It Yourself:</h3>
+                    <div class="input-group">
+                        <select id="array-criteria">
+                            <option value="age:25">Filter by age: 25</option>
+                            <option value="city:New York">Filter by city: New York</option>
+                        </select>
+                        <button onclick="testArrayFilter()">Run Test</button>
+                    </div>
+                    <div class="test-results">
+                        <p>Output: <span id="array-output"></span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Date Formatter Card -->
+            <div class="card glass-card">
+                <h2><span class="icon">📅</span> Date Formatter</h2>
+                
+                <div class="prompt-section ambiguous">
+                    <strong>Ambiguous Prompt:</strong> "Format date"
+                </div>
+                
+                <div class="explanation">
+                    This prompt doesn't specify the input format or desired output format, making it difficult for Copilot to generate a useful function.
+                </div>
+                
+                <div class="prompt-section refined">
+                    <strong>Refined Prompt:</strong> "Create a function to format a date string or Date object into a readable string format like 'January 1, 2023' with support for different formatting options"
+                </div>
+                
+                <div class="code-block">
+                    function formatDate(date, format = 'long') {<br>
+                    &nbsp;&nbsp;const d = new Date(date);<br>
+                    &nbsp;&nbsp;if (isNaN(d.getTime())) return 'Invalid Date';<br>
+                    &nbsp;&nbsp;<br>
+                    &nbsp;&nbsp;const options = {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;year: 'numeric',<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;month: format === 'short' ? 'short' : 'long',<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;day: 'numeric'<br>
+                    &nbsp;&nbsp;};<br>
+                    &nbsp;&nbsp;<br>
+                    &nbsp;&nbsp;return d.toLocaleDateString('en-US', options);<br>
+                    }
+                </div>
+                
+                <div class="input-section">
+                    <h3>Test It Yourself:</h3>
+                    <div class="input-group">
+                        <input type="date" id="date-input" value="2023-01-15">
+                        <select id="date-format">
+                            <option value="long">Long Format</option>
+                            <option value="short">Short Format</option>
+                        </select>
+                        <button onclick="testDateFormat()">Run Test</button>
+                    </div>
+                    <div class="test-results">
+                        <p>Output: <span id="date-output"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="summary glass-card">
+            <h2>Summary & Reflection</h2>
+            <p>Through implementing these four utility functions, I found that <strong>specificity in prompts</strong> was the most effective technique for improving Copilot's output. The refined prompts that included details about parameters, expected behavior, and edge cases resulted in more robust and accurate code generation.</p>
+            <p>Additionally, using <strong>descriptive function and variable names</strong> helped Copilot understand the context and generate more relevant suggestions. The pattern continuation technique was particularly useful for the array filter function, where providing example data structures helped Copilot generate more accurate filtering logic.</p>
+            <p>Overall, the key to effective Copilot usage is providing as much context and specificity as possible in prompts, while maintaining clear and consistent coding patterns.</p>
+        </div>
+        
+        <div class="console-output glass-card">
+            <h3>Console Output</h3>
+            <div id="console-logs">
+                <!-- JavaScript will populate this -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
